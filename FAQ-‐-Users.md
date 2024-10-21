@@ -73,3 +73,31 @@ You can provide this ID to one of your system administrators. If you don't know 
 If you are using the MailCleaner Cloud Service, please use this form to request that the item be released:
 
     http://www.mailcleaner.net/support/dangerous-content-release.html
+
+## Password protected archive has been blocked
+
+Password protected archives are a very well known way of distributing viruses, since the scanner cannot access the virus in order to identify it.
+
+MailCleaner has a default policy to block password-protected archive files. Content protection features will override regular whitelists, but your admin can potentially make exceptions to this policy [as discussed here](https://github.com/MailCleaner/MailCleaner/wiki/FAQ-%E2%80%90-Administrators#whitelisting-a-domain-for-password-protected-archive-detection).
+
+Without a whitelist, you can propose that the sender does one of the following:
+
+* encrypt mail with  PGP / smime, which will not be blocked by MailCleaner by default
+* drop the secure content on an online storage with restricted access, and provide a private link
+* send the secure content through another private domain not filtered by MailCleaner
+
+### Are password-protected ZIP files secure?
+
+Extract of this conversation for extra information about security and password protected archive.
+
+source: http://security.stackexchange.com/questions/35818/are-password-protected-zip-files-secure
+
+> Following my answer. If I can list contents of password-protected ZIP file, check the file types of each stored file and even replace it with another one, without actually knowing the password, then does the ZIP files can be still treated as secure?
+> 
+> This is completely insecure in terms of social engineering / influence etc.
+> 
+> I can hijack (intercept) someone else's file (password-protected ZIP file) and I can replace one of files it contains, with my one (fake, virus) without knowing the password. Replaced file will remain unencrypted, not password-protected inside ZIP, but other files won't be modified.
+> 
+> If victim unpack a password-protected archive, extracting program will ask for the password only once, not every time per each file. So, end user will not see difference -- whether program does not ask for a password, because it already knows it (original file) or because that one doesn't need a password (file modified by me). This way, I can inject something really bad into password-protected ZIP file, without knowing its password and still count on, that receiver will be fouled and assume, file is unmodified.
+> 
+> Am I missing something or this is really wrong? How can we say about something in terms of security, if password is not required to introduce any modifications in password-protected file?
