@@ -43,7 +43,6 @@ All other dependencies will be installed in the next step.
 
 ## Install MailCleaner-Next
 
-
 Clone this repository to `/usr/mailcleaner/`:
 
 ```
@@ -66,6 +65,15 @@ The previous command will automatically run the first-time configuration wizard 
 **WARNING: This is not yet tested. At the very least, this version is not ready to be treated as a proper migration for production use. You may wish to test the cloning to see how everything works with your old settings, but do not decommission your existing host.**
 
 If you already have a MailCleaner installation, you can clone each host one-to-one using the [upgrading](/MailCleaner/MailCleaner/wiki/Upgrading-Guide) guide.
+
+## Running in VMWare?
+
+You can get improved integration using the `openvm-tools` package:
+
+```
+apt-get update
+apt-get install open-vm-tools
+```
 
 ## Bugs
 
