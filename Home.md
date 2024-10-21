@@ -1,14 +1,6 @@
-# Welcome to MailCleaner Next
+# Welcome to MailCleaner
 
-## Warning:
-
-This repository is for a future release of MailCleaner. Mail delivery and proper Spam filtering are not guaranteed. If you would like to help [contribute](/MailCleaner/MailCleaner/wiki/Contributing-Guide) to this future release, we are welcoming testers of the [Alpha release installation](/MailCleaner/MailCleaner/wiki/Alpha-Testing).
-
-Please visit our Website or official GitHub page for the active version of MailCleaner.
-
-## Getting started
-
-MailCleaner Next is currently in an open Alpha state. This requires an existing installation of Debian Bookworm (12) dedicated to be used by MailCleaner. You can follow the instructions in [the installation guide](/MailCleaner/MailCleaner/wiki/Installation-Guide).
+MailCleaner is a business anti spam gateway installed between your mail infrastructure and the Internet. It offers professional protection against viruses and eliminates up to 99% of spam.
 
 ### Try it first
 
@@ -42,5 +34,6 @@ For more contribution information [see the contributing guide](/MailCleaner/Mail
 
 ## Other Resources
 
-* [Upgrading guide](/MailCleaner/MailCleaner/wiki/Upgrading-Guide) - If you already run the older version of MailCleaner based on Debian Jessie, you can follow this guide to migrate to the MailCleaner Next. **This has not yet been fully tested**
-* [Community support](https://forum.mailcleaner.org) - For day-to-day configuration issues and advice, Community Edition users are encouraged to pose questions to the forum. For Issues, Pull Requests and Feature Requests, please use GitHub.
+* [Migration guide](/MailCleaner/MailCleaner/wiki/Cloning-Migration-Guide) - If you already run the older version of MailCleaner not yet based on Debian Jessie, you can follow this guide to migrate to the current release.
+* [Premium support](https://support.mailcleaner.net) - Ticketing for Enterprise Edition users.
+* [Community forum](https://forum.mailcleaner.org) - For day-to-day configuration issues and advice, Community Edition users are encouraged to pose questions to the forum. For Issues, Pull Requests and Feature Requests, please use GitHub.
