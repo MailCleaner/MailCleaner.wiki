@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-Welcome to the MailCleaner wiki!
-=======
 # Welcome to MailCleaner Next
 
 ## Warning:
@@ -47,4 +44,3 @@ For more contribution information [see the contributing guide](/MailCleaner/Mail
 
 * [Upgrading guide](/MailCleaner/MailCleaner/wiki/Upgrading-Guide) - If you already run the older version of MailCleaner based on Debian Jessie, you can follow this guide to migrate to the MailCleaner Next. **This has not yet been fully tested**
 * [Community support](https://forum.mailcleaner.org) - For day-to-day configuration issues and advice, Community Edition users are encouraged to pose questions to the forum. For Issues, Pull Requests and Feature Requests, please use GitHub.
->>>>>>> e129b21 (Change Next references to current)
