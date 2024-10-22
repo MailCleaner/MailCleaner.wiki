@@ -43,7 +43,7 @@ This error indicates that the private key file cannot actually be read/decoded b
 
 You can see what OpenSSL sees by running:
 
-````
+```
 openssl rsa -in /var/mailcleaner/spool/tmp/mailcleaner/dkim/<domain.pkey> -noout -text
 ```
 
