@@ -709,21 +709,12 @@ This is the name of the templates to use for the `.txt` attachments which are su
 The remainder of the interface will be documented soon.
 
 --
+## Anti-Spam
+
+### Global settings
+
+* Apply whitelist on Body-From too
 
 Normally SPF checks only applies to the mail address given in the MAIL FROM: command in the SMTP session. This is more commonly referred to as the "Envelope" sender address throughout our documentation and will appear as the "From" addresses in the "Received" headers of the email.
 
-Quite a lot of spams/phishing email attempt to spoof a trusted sending domain in other, so the `BodyFrom` setting allows for the SPF to be checked for the domain in the the "From" header (the one seen by the user in the mail reader) also. However, note that this is not required by the SMTP RFCs. It is perfectly compliance for the "From" header to use any arbitrary address and so a lot of legitimate sources choose to "spoof" this intentionally (eg. third-party newsletter companies using the client domain name, or a mailling list which uses the original sender's email domain instead of the mailing list domain). This setting will help catch a lot of spoofing attempts, but will also result in false-positives for these types of "legitimate spoofs".
-
-This will only be enforced if the domain in the From header results in a "hard fail" result, not a "softfail", "pass" or "none" result.
-
-See the "BodyFrom" setting. This is the same but applies to the address in the "Reply-To" field.
-
-### SpamC
-
-* Enable SPF control (BodyFrom)
-
-This is the same setting as [`Configuration->SMTP->SMTP checks`](#SMTP-checks), but it applies at the SpamC level, so it is much safer.
-
-* Enable SPF control (Reply-To)
-
-This is the same setting as [`Configuration->SMTP->SMTP checks`](#SMTP-checks), but it applies at the SpamC level, so it is much safer.
+If this setting is enabled, then whitelists will also be applied to the address in the `From` header which is part of the `BODY` transmission in the SMTP session. This address is easily spoofed and there is no enforcement mechanism to make sure that it is not spoofed, so it is very dangerous to apply this setting.
