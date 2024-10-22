@@ -209,9 +209,29 @@ This watchdog should also be deprecated. Upon updating for Exim 4.96, the name o
 
 ## exim_current
 
-Checks to make sure that you are using the latest supported version of Exim (currently 4.97.2).
+Checks to make sure that you are using the latest supported version of Exim.
 
-There must be something blocking your update. Run `/root/Updater4MC/updater4mc.sh` and watch the output, or check the output from the last automatic attempt in `/var/mailcleaner/log/mailcleaner/updater4mc.log.0`. It will include detailed instructions after "ATTENTION: Cannot install Exim 4.94.2".
+There must be something blocking your update. Run `/root/Updater4MC/updater4mc.sh` and watch the output, or check the output from the last automatic attempt in `/var/mailcleaner/log/mailcleaner/updater4mc.log.0`. It will include detailed instructions. Usually this will look like:
+
+```
+ATTENTION: Cannot install Exim 4.98
+
+Your existing exim configuration template{s):
+
+  /usr/mailcleaner/etc/exim/exim_stage1.conf_template_4.97
+
+contain modifications.
+
+The modifications will not be carried over to the new template files automatically.
+
+Please port your modifications to version of each of these files ending in '_4.98' or confirm that you are okay abandoning these modifications.
+
+Once you are statisfied with the state of the '_4.98' templates run the following to force this update:
+
+  bash /root/Updater4MC/updates/91_mc_exim_4.98.update --force
+```
+
+Follow those instructions, or roll back your customizations and run Updater4MC again.
 
 ## git_conflicts.sh
 
