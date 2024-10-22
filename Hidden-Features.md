@@ -55,3 +55,41 @@ In this example `support@mailcleaner.net` is the user who will be getting the ad
 The `crontab` should only be modified on the master server of a cluster. In the above example, you can set a mail address like `support@mailclean.net`, a whole domain like `mailcleaner.net` or `-a` if this would have to be done for all users of all domains.
 
 As noted briefly, the reports include incidents since the start of the day, for as many days back as you define. So, this means that multiple reports per day can be tedious since the copy sent at `17:00` will contain all of the same entries as `15:00`, plus any received in the last 2 hours. Even if there was nothing caught in the last 2 hours, MailCleaner does not keep track of previous reports, so it will send the identical notification again.
+
+## Modifying Exim configuration templates
+
+It is possible to make modifications to the Exim template files so that the generated configuration files contain your own custom settings. [We strongly discourage this](https://github.com/MailCleaner/MailCleaner/wiki/Contributing-Guide#cautions-when-modifying-the-mailcleaner-source-especially-in-production), since modifications can potentially block updates.
+
+Note that the configuration templates are versioned based on the currently installed Exim release. Below, we will use the suffix `_4.98` which is the release available at the time of writing, but you will need to verify that this is correct for your installation. If you have modifications to your templates, updates to later versions will be blocked, [as discussed here](https://github.com/MailCleaner/MailCleaner/wiki/Watchdogs#exim_current)
+
+### Exim Stage 1 (Incoming MTA)
+
+This is the most sophisticated template, which does most of the filtering which is configured in [`Configuration->SMTP`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#SMTP), the initial [`Configuration->Domains->[select domain]->Recipient verification`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#Recipient-verification) and many other checks. It eventually passes acceptable mail to Stage 2. Outgoing messages are delivered directly by Stage 1 without passing through the other MTA stages.
+
+It uses the configuration template `/usr/mailcleaner/etc/exim/exim_stage1.conf_template_4.98`.
+
+### Exim Stage 2 (Filtering MTA)
+
+This is the most simplistic template. It essentially just listens to accept forwarded messages from Exim Stage 1 and then saves them to a directory where they will be filtered by MailScanner.
+
+It uses the configuration template `/usr/mailcleaner/etc/exim/exim_stage2.conf_template_4.98`.
+
+### Exim Stage 4 (Outgoing MTA)
+
+This template handles final delivery of all incoming emails. After MailScanner finishes scanning the message which were queue by Stage 2, it provides the results to the SpamHandler module. SpamHandler decides whether to place the message in a quarantine, drop it or to place it in the queue for this stage. This MTA will handle find the proper delivery location, perform DKIM signing and queue the messages for later delivery if necessary. It also handles the Copy-To and Archiving steps.
+
+It uses the configuration template `/usr/mailcleaner/etc/exim/exim_stage4.conf_template_4.98`.
+
+### Included files
+
+The templates have various `__INCLUDE__` and `.include_if_exists` statements which will insert additional code from other files. For example:
+
+```
+__INCLUDE__ stage1/ldap
+```
+
+This will insert, unmodified, the contents of `/usr/mailcleaner/etc/exim/stage1/ldap` at that location. This file is likewise also generated from a template named `/usr/mailcleaner/etc/exim/custom/stage1/ldap_template_4.98`.
+
+If there is no versioned template file, it will look for an unversioned one, ie. `/usr/mailcleaner/etc/exim/custom/stage1/ldap_template`.
+
+The dumper script does a "glob" search for all additional '*_template' files, so you can potentially split your configuration into a separate file, add an `__INCLUDE__` to the base template and then have the dumper substitute any existing `__VARIABLES__`.
