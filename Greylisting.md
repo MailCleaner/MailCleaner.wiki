@@ -6,7 +6,7 @@ MailCleaner keeps records of addresses that have passed the greylist for 60 days
 
 The period within which a subsequent attempt must be made is configurable by the appliance administrator from:
 
-[`Configuration->SMTP->Greylisting`](https://github.com/MailCleaner/MailCleaner-Next/wiki/Administrator-Interface#Greylisting)
+[`Configuration->SMTP->Greylisting`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#Greylisting)
 
 A minimum delay of 0 means that the message will be processed if the sender tries again instantly. 
 
