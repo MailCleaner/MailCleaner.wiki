@@ -9,7 +9,7 @@
 
 # User Shortcuts
 
-* [Overview of User Interface](https://github.com/MailCleaner/MailCleaner/wiki/Userr-Interface)
+* [Overview of User Interface](https://github.com/MailCleaner/MailCleaner/wiki/User-Interface)
 * [FAQ](https://github.com/MailCleaner/MailCleaner/wiki/FAQ-%E2%80%90-Users)
 
 # Developer Shortcuts
