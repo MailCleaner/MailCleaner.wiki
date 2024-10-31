@@ -107,3 +107,5 @@ Info: a warning on the Office 365 dashboard will inform you that your MX are not
 ## Other recommendations
 
 If you are going to be [relaying outgoing mail via MailCleaner](https://github.com/MailCleaner/MailCleaner/wiki/Using-Mailcleaner-as-an-Outgoing-Relay), you should follow the additional [suggestions to ensure the best chances that your mail is delivered](https://github.com/MailCleaner/MailCleaner/wiki/Outgoing-Relay-Deliverability-Tips)
+
+You can find information on creating a connector from Office 365's end [here](https://learn.microsoft.com/en-us/Exchange/mail-flow-best-practices/use-connectors-to-configure-mail-flow/enhanced-filtering-for-connectors).
