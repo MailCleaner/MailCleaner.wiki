@@ -233,7 +233,7 @@ Once you are statisfied with the state of the '_4.98' templates run the followin
 
 Follow those instructions, or roll back your customizations and run Updater4MC again.
 
-## git_conflicts.sh
+## git_conflicts
 
 The last automatic update was unable to pull changes to the git tree because there are conflicting changes that could not be stashed and restored. This is probably because you've modified files that have since been changed upstream. Manually resolving the merge conflict is generally the only solution. You can find which files cause the issue from the last update log (/root/Updater4MC/updater_<date>.log) which should contain:
 
@@ -261,8 +261,21 @@ then try manualy running the updater again:
 ```
 
 and reapply your modifications to the updated file, if possible/necessary.
- 
-## Internal keys
+
+## host_keys
+
+In order to allow immediate SSH access to a new appliance, MailCleaner VA images ship with a generic set of SSH host keys. These keys are the same for every installation. This creates a potential for a man-in-the-middle attack to be able to read SSH session information in plain text if it could intercept the connections using this known set of host keys. Given that the MailCleaner firewall only allows SSH connections from your local IP network by default, this threat should be limited to compromised or malicious devices within the same LAN as your MailCleaner machine(s). 
+
+These keys should be rotated out for a unique set on your appliance by patch '92', so if you are seeing this watchdog, it appears that your machine has not yet installed that update successfully, or the change was reverted.
+
+You can resolve this by running the following on all of your machines:
+
+```
+rm /etc/ssh/ssh_host_*
+ssh-keygen -A
+```
+
+## Internal_keys
 
 Reports missing or excessive internal keys in /root/.ssh/authorized_keys
 
