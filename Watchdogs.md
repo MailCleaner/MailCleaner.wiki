@@ -275,6 +275,8 @@ rm /etc/ssh/ssh_host_*
 ssh-keygen -A
 ```
 
+An impact of this is that you will be prompted, upon your next login, with a warning that the host keys of the MailCleaner machine have changed. This is to be expected and you can follow the instructions in that prompt to remove the old key from your clients' .known_hosts files, then approve the new key on your next connection. 
+
 ## Internal_keys
 
 Reports missing or excessive internal keys in /root/.ssh/authorized_keys
