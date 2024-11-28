@@ -275,6 +275,15 @@ rm /etc/ssh/ssh_host_*
 ssh-keygen -A
 ```
 
+Note: You may find that the `-A` flag is not supported by your version of `ssh-keygen`. If this is the case, you will need to run:
+
+```
+apt-get update
+apt-get dist-upgrade -y
+```
+
+then try again.
+
 An impact of this is that you will be prompted, upon your next login, with a warning that the host keys of the MailCleaner machine have changed. This is to be expected and you can follow the instructions in that prompt to remove the old key from your clients' .known_hosts files, then approve the new key on your next connection. 
 
 ## Internal_keys
