@@ -1,6 +1,12 @@
-# MailCleaner Source Installation
+# MailCleaner Installation
 
-**These instructions are intended to allow for the installation of MailCleaner on top of a generic Debian installation. This option is available for community testing of pre-release versions of MailCleaner-Next. For production use, we recommend waiting until pre-built images are available.**
+MailCleaner is distributed using pre-built VM images for most major virtual hosting environments. You can download these images from [here](https://www.mailcleaner.org/latest-downloads/).
+
+After the download is complete, extract the archive and follow the instructions bundled with your release. For most hypervisors, this will simply mean creating a new VM in your hypervisor software and pointing it to the extracted disk image. For the QCOW2 image, you can optionally re-size and re-name the image using the provided configuration script.
+
+Upon first launch of the image, you will be greeted with a first-time install wizard. Use this to configure your keyboard, timezone, networking details and other information. When this configuration completes, the rest of the configuration should be available from the web-based configurator on port 4242. When that is completed, the appliance is ready to be registered via the Admin interface at "http://<hostname>/admin". Use Configuration->Base system->Registration to register as Enterprise or Community Edition in order to take advantage of the additional features.
+
+If this machine is meant to be part of a cluster, please [follow the Clustering Guide](https://github.com/MailCleaner/MailCleaner/wiki/Cluster-Configuration).
 
 ## System Requirements
 
@@ -24,61 +30,3 @@ For larger production environments we recommend:
 
 * For more than 1000 users we recommend:
 create a cluster with one node per 1000 users that are proportioned to the 500-1000 specifications.
-
-## Install Debian
-
-To use this installation method, you will first need an existing Debian Bookworm installation. If you use a cloud hosting solution, it probably already has a Debian Bookworm (12) image available. Otherwise, you can find various images here:
-
-    https://www.debian.org/distrib/
-
-We recommend at least 8GB of RAM and 2 CPU cores.
-
-## Install packages
-
-```
-apt-get update; apt-get install git gpg -y
-```
-
-All other dependencies will be installed in the next step.
-
-## Install MailCleaner-Next
-
-Clone this repository to `/usr/mailcleaner/`:
-
-```
-git clone --depth 1 https://github.com/MailCleaner/MailCleaner-Next.git /usr/mailcleaner
-```
-
-Run installation script:
-
-```
-cd /usr/mailcleaner/
-debian-bootstrap/install.sh
-```
-
-## Configure
-
-The previous command will automatically run the first-time configuration wizard as well, which will, in turn, launch the actual mailcleaner installation script and all of it's child scripts. Go through all of the menu options (unless marked as optional).
-
-## (optional) Clone Existing Installation
-
-**WARNING: This is not yet tested. At the very least, this version is not ready to be treated as a proper migration for production use. You may wish to test the cloning to see how everything works with your old settings, but do not decommission your existing host.**
-
-If you already have a MailCleaner installation, you can clone each host one-to-one using the [upgrading](/MailCleaner/MailCleaner/wiki/Upgrading-Guide) guide.
-
-## Running in VMWare?
-
-You can get improved integration using the `openvm-tools` package:
-
-```
-apt-get update
-apt-get install open-vm-tools
-```
-
-## Bugs
-
-Be aware that this version of MailCleaner, and the installation script are still in development and we can provide no guarantees on stability or complete functionality. [You should expect bugs](/MailCleaner/MailCleaner/wiki/Alpha-Testing#what-to-expect-from-the-alpha). We appreciate anyone who opts to help us test the new release and welcome all bug reports as [Issues](/MailCleaner/MailCleaner/issues) in our GitHub repository.
-
-Please check to see if there is an existing issue related to your problem and feel free to comment on that thread before opening a duplicate.
-
-If you have the knowledge to be able to fix any issues you discover, we welcome Pull Requests.
