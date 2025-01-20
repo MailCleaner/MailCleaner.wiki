@@ -1,3 +1,5 @@
+For Exchange Online/Office 365 [go here](https://github.com/MailCleaner/MailCleaner/wiki/Office-365).
+
 ## SMTP Address Verification
 
 Exchange does not natively reject invalid addresses during the SMTP connection. 
