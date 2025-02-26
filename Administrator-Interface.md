@@ -540,7 +540,7 @@ Authenticates using the LDAP protocol, including to Active Directory. Note that 
 
 This option will query the LDAP server with a defined user to verify that the specified username actually exists, as well as to get information about that users email aliases and proper account mapping. The username and password provided by the user are then tested before allowing the login.
 
-This option requires most of the same settings defined in the [Address Verification](https://broken.link) section, or in the IMAP section above, except:
+This option requires most of the same settings defined in the [Address Verification](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#address-verification) section, or in the IMAP section above, except:
 
 User attribute - This is the attribute which should be used to search for the content of the username which was submitted. For Active Directory this is usually 'sAMAccountName' and for generic LDAP this is usually 'user'. Whichever directory entry contains this attribute matching the user input will be used to correlate to all 'proxyAddresses' to establish aliases.
 
